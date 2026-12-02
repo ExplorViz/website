@@ -4,6 +4,14 @@
   --md-primary-fg-color--dark:  #90030C;
 }
 
+/* Let figure captions span the width of the figure (the image) instead of
+   Material's default 24rem cap. */
+.md-typeset figure figcaption {
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
 .external-content-block {
   display: flex;
   flex-direction: column;
