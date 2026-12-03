@@ -6,7 +6,7 @@ hide:
 
 # Architecture
 
-ExplorViz is built as a set of loosely coupled services. This page first introduces the technologies that the individual components are built with and then describes how data flows between them.
+On this page, we present an overview of our technology stack and the relevant data flow in the ExplorViz software system.
 
 ## Technology Stack
 
@@ -19,11 +19,11 @@ ExplorViz can be divided into four layers. The following diagram shows the compo
 
 **Clients and Data Sources.** The Frontend is a single-page application written in TypeScript and React. It renders the 3D visualization with Three.js and React Three Fiber and supports virtual and augmented reality devices via WebXR. The ExplorViz Extension integrates the visualization into Visual Studio Code. The Trace Generator is a small web application that uses the OpenTelemetry SDK to produce synthetic traces, e.g., for testing and demonstration purposes.
 
-**Entry Points.** There are two ways into the system. An nginx reverse proxy serves the Frontend and forwards its requests to the backend services. Telemetry data enters through a custom build of the OpenTelemetry Collector, which is extended by ExplorViz-specific components, namely an exporter, a parsing processor, and a token validator.
+**Gateways.** There are two dedicated software components to manage the flow of data into the ExplorViz software system. An nginx reverse proxy serves the Frontend and forwards its requests to the backend services. Telemetry data enters through a custom build of the OpenTelemetry Collector, which is extended by ExplorViz-specific components, namely an exporter, a parsing processor, and a token validator.
 
 **Backend Services.** Each backend service has a clearly delimited responsibility and uses the technology which suits it best. The User Service, Landscape Service, and Code Analyzer are implemented in Java using Quarkus. The Telemetry Service is written in Go. The Collaboration Service, AI Chat Service, and VS Code Backend are Node.js applications written in TypeScript.
 
-**Messaging and Data Storage.** Apache Kafka decouples the services which exchange data asynchronously. The persistent data is distributed over three databases, each chosen to match the shape of the data it holds: ClickHouse stores traces, metrics, and logs, Neo4j stores the landscape structure as a graph, and MongoDB stores landscape tokens, users, and snapshots.
+**Messaging and Data Storage.** Apache Kafka decouples the services which exchange data asynchronously. The persistent data is distributed over three databases, each chosen to match data it holds: ClickHouse stores telemetry data (traces, metrics, logs), Neo4j stores the landscape structure and associated data structures as a graph, and MongoDB stores landscape tokens, users, and snapshots.
 
 ## Data Flow
 
