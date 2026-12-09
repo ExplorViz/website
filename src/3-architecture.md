@@ -10,11 +10,12 @@ On this page, we present an overview of our technology stack and the relevant da
 
 ## Technology Stack
 
-ExplorViz can be divided into four layers. The following diagram shows the components of each layer together with their most important languages, frameworks, and libraries.
+The software components that are part of the ExplorViz software stack can be divided into four groups: Clients and Data Sources, Gateways, Backend Services, and Messaging and Data Storage components.
+The following diagram shows the components of each group together with their most important languages, frameworks, and libraries.
 
 <figure markdown>
 ![ExplorViz Technology Stack](images/technology-stack.svg){width="1200"}
-<figcaption>Technology stack of the ExplorViz software system, grouped into four layers. The color of a box indicates the primary programming language of a component. Gray boxes represent third-party software that is deployed as part of the ExplorViz software stack.</figcaption>
+<figcaption>Technology stack of the ExplorViz software system, divided into four groups of software components. The color of an inner box indicate the primary programming language of a component. Gray boxes represent third-party software that is deployed as part of the ExplorViz software stack.</figcaption>
 </figure>
 
 **Clients and Data Sources.** The Frontend is a single-page application written in TypeScript and React. It renders the 3D visualization with Three.js and React Three Fiber and supports virtual and augmented reality devices via WebXR. The ExplorViz Extension integrates the visualization into Visual Studio Code. The Trace Generator is a small web application that uses the OpenTelemetry SDK to produce synthetic traces, e.g., for testing and demonstration purposes.
